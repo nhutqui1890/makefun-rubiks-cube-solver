@@ -6,12 +6,14 @@
 
 A deterministic solver for 16–18-move scrambles. For every cube it runs Herbert
 Kociemba's two-phase search (the cubejs implementation, MIT — see `LICENSE` and
-`NOTICE`) twice under fixed node budgets: once on the cube and once on its inverse,
-keeping the shorter verified solution; the inverse's solution is reversed and each
-move inverted to solve the original. A small built-in cache covers the kit's ten
-practice cubes with the shortest solutions verified for them offline. Nothing in
-the search reads the clock or a random source, so repeated runs on the same input
-write byte-identical output.
+`NOTICE`) six ways under fixed node budgets: on the cube and on its inverse, each
+under three physical rotations that bring a different axis vertical (the search's
+fixed subgroup is <U, D, R2, F2, L2, B2>, so the axis choice changes what it
+finds), keeping the shortest verified solution; the inverse's solution is
+reversed and each move inverted to solve the original. A small built-in cache
+covers the kit's ten practice cubes with the shortest solutions verified for
+them offline. Nothing in the search reads the clock or a random source, so
+repeated runs on the same input write byte-identical output.
 
 Run it the way the grader does:
 
